@@ -1,0 +1,14 @@
+.env
+var/
+__pycache__/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+*.wav
+*.webm
+*.flac
+.claude/settings.local.json
+data/
