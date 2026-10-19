@@ -10,5 +10,9 @@ node_modules/
 *.wav
 *.webm
 *.flac
+*.m4a
+*.mp3
+*.ogg
+*.mp4
 .claude/settings.local.json
 data/
