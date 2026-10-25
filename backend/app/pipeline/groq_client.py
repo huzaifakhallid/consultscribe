@@ -13,8 +13,10 @@ from pathlib import Path
 
 from groq import Groq
 from groq.types.audio import Transcription
+from langchain.agents.middleware import AgentMiddleware, AgentState, before_model
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
+from langgraph.runtime import Runtime
 from pydantic import BaseModel
 
 from app.settings import get_settings
@@ -83,6 +85,20 @@ def structured[T: BaseModel](schema: type[T], system: str, user: str, max_tokens
     result = runnable.invoke([SystemMessage(system), HumanMessage(user)])
     assert isinstance(result, schema)
     return result
+
+
+TOOL_SCHEMA_TOKENS = 600
+
+
+def rate_limit_middleware(system: str, max_tokens: int) -> AgentMiddleware:
+    """Wait before each agent model call, like every other Groq call."""
+
+    @before_model
+    def wait_for_budget(state: AgentState, runtime: Runtime[object]) -> None:
+        text = system + "".join(str(m.content) for m in state["messages"])
+        limiter.acquire(estimate_tokens(text) + TOOL_SCHEMA_TOKENS + max_tokens)
+
+    return wait_for_budget
 
 
 def transcribe(flac: Path) -> Transcription:
