@@ -74,3 +74,17 @@ export const useApprove = (id: number) =>
   useDetailMutation(id, () =>
     call(api.POST('/api/consultations/{consultation_id}/approve', { params: { path: { consultation_id: id } } })),
   )
+
+export const useSession = () =>
+  useQuery({ queryKey: ['session'], queryFn: () => call(api.GET('/api/session')) })
+
+export function useLogin() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (password: string) => call(api.POST('/api/login', { body: { password } })),
+    onSuccess: (session) => {
+      client.setQueryData(['session'], session)
+      client.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'session' })
+    },
+  })
+}
