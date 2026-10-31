@@ -11,4 +11,6 @@ os.environ.update(
     RXNORM_BASE_URL="http://rxnorm.invalid/REST",
     DATABASE_PATH=str(_tmp / "test.db"),
     AUDIO_DIR=str(_tmp / "audio"),
+    DEMO_PASSWORD="demo-pass",
+    SESSION_SECRET="test-secret",
 )

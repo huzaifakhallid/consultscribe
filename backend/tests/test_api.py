@@ -13,6 +13,7 @@ from app.main import app
 @pytest.fixture
 def client() -> Iterator[TestClient]:
     with TestClient(app) as c:
+        c.post("/api/login", json={"password": "demo-pass"})
         yield c
 
 
@@ -204,6 +205,7 @@ def test_startup_fails_interrupted_processing() -> None:
         s.commit()
         cid = c.id
     with TestClient(app) as client:
+        client.post("/api/login", json={"password": "demo-pass"})
         body = client.get(f"/api/consultations/{cid}").json()
     assert body["status"] == "failed"
     assert "restarted" in body["error"]
