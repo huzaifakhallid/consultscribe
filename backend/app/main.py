@@ -1,15 +1,15 @@
 """FastAPI app. Startup fails fast on missing config."""
 
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
-from app import db, jobs
+from app import auth, db, jobs
 from app.api import ApiError, router
 from app.settings import get_settings
 
@@ -25,7 +25,17 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="ConsultScribe", lifespan=lifespan)
+app.include_router(auth.router)
 app.include_router(router)
+
+
+@app.middleware("http")
+async def require_login(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    if auth.needs_login(request.url.path) and not auth.logged_in(request):
+        return error(401, "login_required", "Log in with the demo password to continue.")
+    return await call_next(request)
 
 
 def error(status: int, code: str, message: str) -> JSONResponse:

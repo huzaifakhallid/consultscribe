@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     rxnorm_base_url: str
     database_path: Path
     audio_dir: Path
+    demo_password: str
+    session_secret: str
 
 
 @lru_cache
