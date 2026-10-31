@@ -207,3 +207,8 @@ def test_startup_fails_interrupted_processing() -> None:
         body = client.get(f"/api/consultations/{cid}").json()
     assert body["status"] == "failed"
     assert "restarted" in body["error"]
+
+
+def test_times_are_utc(client: TestClient) -> None:
+    created = client.get(f"/api/consultations/{make_review()}").json()["created_at"]
+    assert created.endswith(("Z", "+00:00"))
