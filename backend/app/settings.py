@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     audio_dir: Path
     demo_password: str
     session_secret: str
+    frontend_dist: Path | None = None  # set in the deployed image only
 
 
 @lru_cache

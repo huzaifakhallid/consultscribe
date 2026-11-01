@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from app import auth, db, jobs
@@ -57,3 +58,8 @@ async def validation_error(_: Request, exc: RequestValidationError) -> JSONRespo
 @app.exception_handler(HTTPException)
 async def http_error(_: Request, exc: HTTPException) -> JSONResponse:
     return error(exc.status_code, "http_error", str(exc.detail))
+
+
+# In the deployed image the built frontend is served from the same origin.
+if dist := get_settings().frontend_dist:
+    app.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
