@@ -4,7 +4,7 @@ from app.pipeline import groq_client, prompts
 from app.pipeline.schemas import Extraction
 from app.pipeline.types import Line
 
-MAX_OUTPUT_TOKENS = 3_000
+MAX_OUTPUT_TOKENS = 4_000
 
 
 def extract(lines: list[Line]) -> Extraction:

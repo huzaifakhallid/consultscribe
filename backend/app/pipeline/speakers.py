@@ -8,7 +8,7 @@ from app.pipeline.schemas import Attribution
 from app.pipeline.types import Line
 
 STAGE = "label speakers"
-MAX_OUTPUT_TOKENS = 2_000
+MAX_OUTPUT_TOKENS = 4_000
 
 
 def apply_runs(lines: list[Line], attribution: Attribution) -> list[Line]:
