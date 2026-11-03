@@ -1,0 +1,248 @@
+{
+ "prompts": [
+  "speakers-v1",
+  "extract-v1"
+ ],
+ "lines": [
+  {
+   "line_no": 1,
+   "start_ms": 0,
+   "text": "Good morning, what brings you in today?",
+   "speaker": null
+  },
+  {
+   "line_no": 2,
+   "start_ms": 3600,
+   "text": "Hi doctor.",
+   "speaker": null
+  },
+  {
+   "line_no": 3,
+   "start_ms": 3600,
+   "text": "I've had a sore throat and a fever for three days now.",
+   "speaker": null
+  },
+  {
+   "line_no": 4,
+   "start_ms": 8560,
+   "text": "Any cough or runny nose?",
+   "speaker": null
+  },
+  {
+   "line_no": 5,
+   "start_ms": 11340,
+   "text": "No cough.",
+   "speaker": null
+  },
+  {
+   "line_no": 6,
+   "start_ms": 11340,
+   "text": "My nose is fine.",
+   "speaker": null
+  },
+  {
+   "line_no": 7,
+   "start_ms": 15560,
+   "text": "Okay.",
+   "speaker": null
+  },
+  {
+   "line_no": 8,
+   "start_ms": 15560,
+   "text": "Let me check your temperature.",
+   "speaker": null
+  },
+  {
+   "line_no": 9,
+   "start_ms": 15560,
+   "text": "Your temperature is 38.4 degrees.",
+   "speaker": null
+  },
+  {
+   "line_no": 10,
+   "start_ms": 22780,
+   "text": "Open wide please.",
+   "speaker": null
+  },
+  {
+   "line_no": 11,
+   "start_ms": 22780,
+   "text": "Your tonsils are red and swollen.",
+   "speaker": null
+  },
+  {
+   "line_no": 12,
+   "start_ms": 27800,
+   "text": "This looks like tonsillitis.",
+   "speaker": null
+  },
+  {
+   "line_no": 13,
+   "start_ms": 30000,
+   "text": "Take paracetamol 500 mg every 6 hours for the fever and the pain.",
+   "speaker": null
+  },
+  {
+   "line_no": 14,
+   "start_ms": 36000,
+   "text": "Drink plenty of fluids and come back in one week if it is no better.",
+   "speaker": null
+  },
+  {
+   "line_no": 15,
+   "start_ms": 41000,
+   "text": "Thank you doctor.",
+   "speaker": null
+  }
+ ],
+ "attribution": {
+  "runs": [
+   {
+    "start_line": 1,
+    "end_line": 1,
+    "speaker": "doctor"
+   },
+   {
+    "start_line": 2,
+    "end_line": 3,
+    "speaker": "patient"
+   },
+   {
+    "start_line": 4,
+    "end_line": 4,
+    "speaker": "doctor"
+   },
+   {
+    "start_line": 5,
+    "end_line": 6,
+    "speaker": "patient"
+   },
+   {
+    "start_line": 7,
+    "end_line": 14,
+    "speaker": "doctor"
+   },
+   {
+    "start_line": 15,
+    "end_line": 15,
+    "speaker": "patient"
+   }
+  ]
+ },
+ "extraction": {
+  "symptoms": [
+   {
+    "name": "sore throat",
+    "assertion": "present",
+    "duration": "three days",
+    "severity": null,
+    "evidence": [
+     {
+      "line": 3,
+      "quote": "sore throat and a fever"
+     }
+    ]
+   },
+   {
+    "name": "fever",
+    "assertion": "present",
+    "duration": "three days",
+    "severity": null,
+    "evidence": [
+     {
+      "line": 3,
+      "quote": "sore throat and a fever"
+     }
+    ]
+   },
+   {
+    "name": "cough",
+    "assertion": "absent",
+    "duration": null,
+    "severity": null,
+    "evidence": [
+     {
+      "line": 5,
+      "quote": "No cough."
+     }
+    ]
+   },
+   {
+    "name": "runny nose",
+    "assertion": "absent",
+    "duration": null,
+    "severity": null,
+    "evidence": [
+     {
+      "line": 6,
+      "quote": "My nose is fine."
+     }
+    ]
+   }
+  ],
+  "findings": [
+   {
+    "name": "temperature",
+    "value": "38.4",
+    "unit": "degrees",
+    "evidence": [
+     {
+      "line": 9,
+      "quote": "Your temperature is 38.4 degrees."
+     }
+    ]
+   },
+   {
+    "name": "tonsils",
+    "value": "red and swollen",
+    "unit": null,
+    "evidence": [
+     {
+      "line": 11,
+      "quote": "Your tonsils are red and swollen."
+     }
+    ]
+   }
+  ],
+  "diagnoses": [
+   {
+    "name": "tonsillitis",
+    "certainty": "suspected",
+    "evidence": [
+     {
+      "line": 12,
+      "quote": "This looks like tonsillitis."
+     }
+    ]
+   }
+  ],
+  "medications": [
+   {
+    "name": "paracetamol",
+    "status": "prescribed",
+    "dose": "500 mg",
+    "route": null,
+    "frequency": "every 6 hours",
+    "duration": null,
+    "evidence": [
+     {
+      "line": 13,
+      "quote": "Take paracetamol 500 mg every 6 hours for the fever and the pain."
+     }
+    ]
+   }
+  ],
+  "follow_ups": [
+   {
+    "instruction": "come back if it is no better",
+    "timeframe": "one week",
+    "evidence": [
+     {
+      "line": 14,
+      "quote": "come back in one week if it is no better."
+     }
+    ]
+   }
+  ]
+ }
+}
