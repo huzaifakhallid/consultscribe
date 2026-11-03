@@ -5,6 +5,7 @@ One rate limiter for the whole process keeps us inside 10 requests and
 or any other error goes straight back to the caller.
 """
 
+import logging
 import threading
 import time
 from collections import deque
@@ -20,6 +21,8 @@ from langgraph.runtime import Runtime
 from pydantic import BaseModel
 
 from app.settings import get_settings
+
+log = logging.getLogger(__name__)
 
 MAX_REQUESTS_PER_MINUTE = 10
 MAX_TOKENS_PER_MINUTE = 8_000
@@ -80,9 +83,26 @@ def structured[T: BaseModel](schema: type[T], system: str, user: str, max_tokens
     """One strict JSON-schema call. `max_tokens` caps the output, reasoning included."""
     limiter.acquire(estimate_tokens(system + user) + max_tokens)
     runnable = chat_model(max_tokens).with_structured_output(
-        schema, method="json_schema", strict=True
+        schema, method="json_schema", strict=True, include_raw=True
     )
-    result = runnable.invoke([SystemMessage(system), HumanMessage(user)])
+    out = runnable.invoke([SystemMessage(system), HumanMessage(user)])
+    assert isinstance(out, dict)
+    raw = out["raw"]
+    if raw.response_metadata.get("finish_reason") == "length":
+        raise RuntimeError(
+            f"The model reached the {max_tokens}-token output limit before finishing "
+            f"({schema.__name__}). The recording may be too dense for one pass."
+        )
+    if out["parsing_error"] is not None:
+        raise out["parsing_error"]
+    usage = raw.usage_metadata or {}
+    log.info(
+        "%s: %s input + %s output tokens",
+        schema.__name__,
+        usage.get("input_tokens"),
+        usage.get("output_tokens"),
+    )
+    result = out["parsed"]
     assert isinstance(result, schema)
     return result
 

@@ -3,6 +3,7 @@
 usage: uv run python -m app.pipeline.run clip.m4a
 """
 
+import logging
 import sys
 import tempfile
 from pathlib import Path
@@ -40,4 +41,6 @@ def main(audio: Path) -> None:
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     main(Path(sys.argv[1]))
