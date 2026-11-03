@@ -237,7 +237,7 @@ def approve(consultation_id: int, s: DbSession) -> ConsultationDetail:
         encounter_id = write_approval(approval_for(c))
     except FhirUnreachable as exc:
         raise ApiError(
-            503, "fhir_unreachable", f"{exc} Nothing was lost: approve again when it is back."
+            503, "fhir_unreachable", f"{exc}. Nothing was lost: approve again when it is back."
         ) from exc
     except FhirRefused as exc:
         c.status = "in_review"
