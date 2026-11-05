@@ -1,7 +1,9 @@
+from pathlib import Path
+
 import pytest
 
 from app.pipeline.errors import StageError
-from app.pipeline.transcribe import check_length, split_sentences
+from app.pipeline.transcribe import check_length, probe_seconds, split_sentences
 from app.pipeline.types import Segment
 
 
@@ -29,3 +31,12 @@ def test_six_minutes_is_allowed() -> None:
 def test_over_six_minutes_is_refused() -> None:
     with pytest.raises(StageError, match="6:01 long"):
         check_length(361)
+
+
+def test_unreadable_audio_error_hides_the_server_path(tmp_path: Path) -> None:
+    audio = tmp_path / "upload.part"
+    audio.write_bytes(b"hello")
+    with pytest.raises(StageError) as caught:
+        probe_seconds(audio)
+    assert "Invalid data" in caught.value.message
+    assert str(tmp_path) not in caught.value.message

@@ -177,7 +177,7 @@ def run_agent(patient_id: str, items: list[CheckedItem]) -> AgentResult:
         tools=[get_patient_history, search_medication, raise_flag],
         system_prompt=prompts.AGENT_SYSTEM,
         middleware=[
-            groq_client.rate_limit_middleware(prompts.AGENT_SYSTEM, MAX_OUTPUT_TOKENS),
+            groq_client.RateLimitMiddleware(prompts.AGENT_SYSTEM, MAX_OUTPUT_TOKENS),
             ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS, exit_behavior="error"),
         ],
         context_schema=AgentContext,

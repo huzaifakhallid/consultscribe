@@ -20,7 +20,8 @@ def probe_seconds(audio: Path) -> float:
         text=True,
     )
     if result.returncode != 0:
-        raise StageError(STAGE, f"Could not read the audio file: {result.stderr.strip()}")
+        reason = result.stderr.strip().replace(f"{audio}: ", "")
+        raise StageError(STAGE, f"Could not read the audio file: {reason}")
     return float(result.stdout.strip())
 
 

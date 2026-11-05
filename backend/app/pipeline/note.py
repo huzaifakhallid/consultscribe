@@ -40,6 +40,15 @@ def item_row(c: CheckedItem) -> str:
     return json.dumps({"id": item_id(c.seq), "kind": c.kind, **fields}, ensure_ascii=False)
 
 
+def note_row(c: CheckedItem) -> str:
+    """The item with its quotes, so the note keeps the wording that fields leave out."""
+    return json.dumps(
+        {"id": item_id(c.seq), "kind": c.kind, **c.item.model_dump(exclude={"evidence"})}
+        | {"quotes": [ev.quote for ev in c.item.evidence]},
+        ensure_ascii=False,
+    )
+
+
 def item_text(c: CheckedItem) -> str:
     values = [str(v) for v in c.item.model_dump(exclude={"evidence"}).values() if v]
     return " ".join(values + [ev.quote for ev in c.item.evidence])
@@ -70,7 +79,7 @@ def write_note(items: list[CheckedItem]) -> NoteResult:
     note = groq_client.structured(
         SoapNote,
         prompts.NOTE_SYSTEM,
-        prompts.items_block([item_row(c) for c in verified]),
+        prompts.items_block([note_row(c) for c in verified]),
         MAX_OUTPUT_TOKENS,
     )
     return check_note(note, verified)

@@ -1,4 +1,4 @@
-from app.pipeline.note import check_note
+from app.pipeline.note import check_note, note_row
 from app.pipeline.schemas import Evidence, Medication, SoapNote, Symptom
 from app.pipeline.verify import CheckedItem
 
@@ -70,3 +70,7 @@ def test_number_not_in_cited_items_dropped() -> None:
 
 def test_number_from_another_item_dropped() -> None:
     assert check_note(note(("subjective", "Fever for 500 days.", ["i1"])), ITEMS).dropped == 1
+
+
+def test_note_writer_sees_the_quotes() -> None:
+    assert '"quotes": ["fever for 3 days"]' in note_row(ITEMS[0])

@@ -1,4 +1,5 @@
 import pytest
+from langchain_core.messages import AIMessage
 
 from app.pipeline.groq_client import RateLimiter
 
@@ -48,3 +49,15 @@ def test_token_budget_waits() -> None:
 def test_call_over_budget_is_refused() -> None:
     with pytest.raises(ValueError):
         make(FakeClock()).acquire(8_001)
+
+
+def test_settling_frees_unused_tokens() -> None:
+    clock = FakeClock()
+    limiter = make(clock)
+    reservation = limiter.acquire(6_000)
+    usage = {"input_tokens": 900, "output_tokens": 100, "total_tokens": 1_000}
+    limiter.settle(reservation, AIMessage("done", usage_metadata=usage))
+    limiter.acquire(7_000)
+    assert clock.slept == []
+    limiter.acquire(1)
+    assert clock.slept == [60.0]
