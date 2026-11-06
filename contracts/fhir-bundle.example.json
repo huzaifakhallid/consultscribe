@@ -23,8 +23,8 @@
           }
         ],
         "period": {
-          "start": "2026-12-22T10:00:00+05:00",
-          "end": "2026-12-22T10:06:12+05:00"
+          "start": "2026-10-19T10:00:00+05:00",
+          "end": "2026-10-19T10:06:12+05:00"
         },
         "identifier": [
           {
@@ -73,7 +73,7 @@
         "encounter": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "recordedDate": "2026-12-22T10:20:00+05:00",
+        "recordedDate": "2026-10-19T10:20:00+05:00",
         "recorder": {
           "reference": "Practitioner/demo-doctor-1"
         },
@@ -124,7 +124,7 @@
         "encounter": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "recordedDate": "2026-12-22T10:20:00+05:00",
+        "recordedDate": "2026-10-19T10:20:00+05:00",
         "recorder": {
           "reference": "Practitioner/demo-doctor-1"
         },
@@ -180,7 +180,7 @@
         "encounter": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "recordedDate": "2026-12-22T10:20:00+05:00",
+        "recordedDate": "2026-10-19T10:20:00+05:00",
         "recorder": {
           "reference": "Practitioner/demo-doctor-1"
         },
@@ -228,7 +228,7 @@
         "encounter": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "effectiveDateTime": "2026-12-22T10:00:00+05:00",
+        "effectiveDateTime": "2026-10-19T10:00:00+05:00",
         "performer": [
           {
             "reference": "Practitioner/demo-doctor-1"
@@ -268,7 +268,7 @@
         "encounter": {
           "reference": "urn:uuid:00000000-0000-4000-8000-000000000001"
         },
-        "authoredOn": "2026-12-22T10:20:00+05:00",
+        "authoredOn": "2026-10-19T10:20:00+05:00",
         "requester": {
           "reference": "Practitioner/demo-doctor-1"
         },
@@ -308,7 +308,7 @@
         "subject": {
           "reference": "Patient/demo-patient-1"
         },
-        "date": "2026-12-22T10:20:00+05:00",
+        "date": "2026-10-19T10:20:00+05:00",
         "author": [
           {
             "reference": "Practitioner/demo-doctor-1"
