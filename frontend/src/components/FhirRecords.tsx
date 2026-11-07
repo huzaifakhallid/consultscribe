@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useFhirRecords } from '../api/hooks'
+import { scrollBehavior } from '../lib/motion'
 import { ErrorBox, Loading, Panel, quietButtonClass } from './ui'
 
 type Resource = Record<string, unknown>
@@ -70,43 +71,51 @@ function RecordCard({ resource }: { resource: Resource }) {
   const [showJson, setShowJson] = useState(false)
   const { title, rows } = describe(resource)
   return (
-    <li className="rounded-md border border-slate-200 p-3 text-sm">
+    <li className="tile rise p-4 text-sm">
       <div className="flex items-center justify-between">
         <p className="font-semibold">
-          {title} <span className="font-normal text-slate-400">{String(resource.resourceType)}/{String(resource.id)}</span>
+          {title} <span className="font-normal text-slate-600">{String(resource.resourceType)}/{String(resource.id)}</span>
         </p>
-        <button type="button" className={`${quietButtonClass} px-2 py-0.5 text-xs`} onClick={() => setShowJson(!showJson)}>
+        <button type="button" className={quietButtonClass} onClick={() => setShowJson(!showJson)}>
           {showJson ? 'Hide JSON' : 'View JSON'}
         </button>
       </div>
       <dl className="mt-2 grid grid-cols-[7rem_1fr] gap-x-3 gap-y-1">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
-            <dt className="text-slate-500">{k}</dt>
+            <dt className="text-slate-600">{k}</dt>
             <dd className="whitespace-pre-line">{v}</dd>
           </div>
         ))}
       </dl>
       {showJson && (
-        <pre className="mt-2 max-h-80 overflow-auto rounded bg-slate-50 p-2 text-xs">{JSON.stringify(resource, null, 2)}</pre>
+        <pre className="rise mt-3 max-h-80 overflow-auto rounded-xl bg-white/80 p-3 text-xs">{JSON.stringify(resource, null, 2)}</pre>
       )}
     </li>
   )
 }
 
-export function FhirRecords({ consultationId }: { consultationId: number }) {
+/** `reveal` scrolls here now and again once the records load, for when the doctor has just approved. */
+export function FhirRecords({ consultationId, reveal }: { consultationId: number; reveal: boolean }) {
   const records = useFhirRecords(consultationId, true)
+  const top = useRef<HTMLDivElement>(null)
+  const loaded = !records.isPending
+  useEffect(() => {
+    if (reveal) top.current?.scrollIntoView({ block: 'start', behavior: scrollBehavior() })
+  }, [reveal, loaded])
   return (
-    <Panel title="FHIR records (read back from the server)">
-      {records.isPending && <Loading what="FHIR records" />}
-      {records.isError && <ErrorBox title="Could not read FHIR records" message={records.error.message} />}
-      {records.data && (
-        <ul className="grid gap-3 md:grid-cols-2">
-          {records.data.resources.map((r) => (
-            <RecordCard key={`${String(r.resourceType)}/${String(r.id)}`} resource={r} />
-          ))}
-        </ul>
-      )}
-    </Panel>
+    <div ref={top} className="scroll-mt-24">
+      <Panel title="FHIR records (read back from the server)">
+        {records.isPending && <Loading what="FHIR records" />}
+        {records.isError && <ErrorBox title="Could not read FHIR records" message={records.error.message} />}
+        {records.data && (
+          <ul className="stagger grid items-start gap-3 md:grid-cols-2">
+            {records.data.resources.map((r) => (
+              <RecordCard key={`${String(r.resourceType)}/${String(r.id)}`} resource={r} />
+            ))}
+          </ul>
+        )}
+      </Panel>
+    </div>
   )
 }

@@ -10,7 +10,7 @@ export function ConsultationList() {
       {list.data?.length === 0 && <Empty>No consultations yet. Upload a mock recording to start.</Empty>}
       {list.data && list.data.length > 0 && (
         <table className="w-full text-left text-sm">
-          <thead className="text-xs text-slate-500">
+          <thead className="text-xs text-slate-600">
             <tr>
               <th className="pb-2 font-medium">#</th>
               <th className="pb-2 font-medium">Patient</th>
@@ -20,7 +20,7 @@ export function ConsultationList() {
           </thead>
           <tbody>
             {list.data.map((c) => (
-              <tr key={c.id} className="border-t border-slate-100">
+              <tr key={c.id} className="border-t border-slate-400/25 transition-colors hover:bg-white/60">
                 <td className="py-2">
                   <a className="text-accent hover:underline" href={`#/consultations/${c.id}`}>
                     {c.id}
@@ -30,7 +30,7 @@ export function ConsultationList() {
                 <td className="py-2">
                   <StatusBadge status={c.status} />
                 </td>
-                <td className="py-2 text-slate-500">{new Date(c.created_at).toLocaleString()}</td>
+                <td className="py-2 text-slate-600">{new Date(c.created_at).toLocaleString()}</td>
               </tr>
             ))}
           </tbody>

@@ -28,7 +28,7 @@ export function NewConsultation() {
               required
               value={patient}
               onChange={(e) => setPatient(e.target.value)}
-              className="w-full rounded-md border border-slate-300 bg-white px-3 py-2"
+              className="field w-full px-3 py-2"
             >
               <option value="">Choose a patient</option>
               {patients.data.map((p) => (
@@ -45,7 +45,7 @@ export function NewConsultation() {
               type="file"
               accept="audio/*,.m4a"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-              className="block w-full text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-accent-soft file:px-3 file:py-1.5 file:text-accent"
+              className="block w-full text-slate-700 file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-accent-soft file:px-4 file:py-2 file:text-accent"
             />
           </label>
           <label className="flex items-start gap-2">

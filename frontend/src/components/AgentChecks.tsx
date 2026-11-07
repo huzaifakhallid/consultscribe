@@ -23,14 +23,14 @@ export function AgentChecks({ calls }: { calls: Schemas['ToolCallOut'][] }) {
             <li key={c.position}>
               <p className="font-medium text-slate-700">
                 {TOOL_LABEL[c.tool] ?? c.tool}
-                {argsText(c.arguments) && <span className="font-normal text-slate-500"> · {argsText(c.arguments)}</span>}
+                {argsText(c.arguments) && <span className="font-normal text-slate-600"> · {argsText(c.arguments)}</span>}
               </p>
-              <p className="line-clamp-3 break-words text-xs text-slate-500">{c.result}</p>
+              <p className="line-clamp-3 break-words text-xs text-slate-600">{c.result}</p>
             </li>
           ))}
         </ol>
       )}
-      <p className="mt-3 text-xs text-slate-500">
+      <p className="mt-3 text-xs text-slate-600">
         Flags are advice for the doctor. ConsultScribe does not check drug interactions.
       </p>
     </Panel>

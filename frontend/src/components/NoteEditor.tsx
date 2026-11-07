@@ -66,13 +66,13 @@ export function NoteEditor({ consultationId, note, editable, onDirtyChange }: Pr
           const rows = draft.filter((d) => d.section === section)
           return (
             <div key={section}>
-              <h3 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <h3 className="mb-1.5 text-sm font-semibold text-slate-700">
                 {SECTION_LABEL[section]}
               </h3>
-              {rows.length === 0 && !editable && <p className="text-slate-400">Nothing recorded.</p>}
+              {rows.length === 0 && !editable && <p className="text-slate-600">Nothing recorded.</p>}
               <ul className="space-y-1.5">
                 {rows.map((row) => (
-                  <li key={row.key} className="flex items-start gap-2">
+                  <li key={row.key} className="rise flex items-start gap-2">
                     {editable ? (
                       <>
                         <textarea
@@ -81,11 +81,11 @@ export function NoteEditor({ consultationId, note, editable, onDirtyChange }: Pr
                           onChange={(e) =>
                             update(draft.map((d) => (d.key === row.key ? { ...d, text: e.target.value } : d)))
                           }
-                          className="min-h-9 flex-1 resize-y rounded-md border border-slate-300 px-2.5 py-1.5"
+                          className="field min-h-9 flex-1 resize-y px-3 py-1.5"
                         />
                         <button
                           type="button"
-                          className={`${quietButtonClass} px-2 text-xs`}
+                          className={`${quietButtonClass} mt-0.5`}
                           onClick={() => update(draft.filter((d) => d.key !== row.key))}
                         >
                           Delete

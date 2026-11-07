@@ -3,8 +3,307 @@
 @theme {
   --color-accent: #1d4ed8;
   --color-accent-soft: #dbeafe;
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-lens: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+:root {
+  --glass-fill: linear-gradient(160deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.56));
+  --glass-edge:
+    inset 0 1px 0 rgb(255 255 255 / 0.95), inset 1px 0 0 rgb(255 255 255 / 0.5),
+    inset 0 -1px 0 rgb(120 160 210 / 0.18);
+  --glass-shadow: 0 1px 2px rgb(20 50 95 / 0.06), 0 20px 40px -24px rgb(20 50 95 / 0.35);
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply text-slate-900 antialiased;
+  background: #e3edf6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Colour field behind the glass. Only transforms move, so it stays on the GPU. */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .backdrop span {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+    animation: drift 38s ease-in-out infinite alternate;
+  }
+  .backdrop span:nth-child(1) {
+    top: -30vmax;
+    left: -18vmax;
+    background: radial-gradient(closest-side, rgb(122 172 246 / 0.75), transparent);
+  }
+  .backdrop span:nth-child(2) {
+    top: 5vmax;
+    right: -28vmax;
+    background: radial-gradient(closest-side, rgb(112 208 210 / 0.6), transparent);
+    animation-duration: 46s;
+    animation-direction: alternate-reverse;
+  }
+  .backdrop span:nth-child(3) {
+    bottom: -42vmax;
+    left: 12vmax;
+    background: radial-gradient(closest-side, rgb(150 190 250 / 0.65), transparent);
+    animation-duration: 54s;
+  }
+
+  /* The field behind panels is already soft, so they need no blur of their own. */
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.65);
+    border-radius: 1.5rem;
+    background: var(--glass-fill);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+  }
+
+  /* Page content scrolls under the header, so this one really blurs. */
+  .glass-bar {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 20;
+    border-radius: 999px;
+    box-shadow: var(--glass-edge), var(--glass-shadow);
+  }
+  .glass-bar::before,
+  .glass-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+  }
+  .glass-bar::before {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.5));
+    backdrop-filter: blur(16px) saturate(1.7);
+  }
+  /* Bends what passes under the rim. Browsers without SVG backdrop filters skip it. */
+  .glass-bar::after {
+    padding: 9px;
+    backdrop-filter: blur(8px) url(#liquid);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* A transition name cuts the bar off from the page behind it, which stops the blur.
+     So it has one only while a transition runs, and is nearly solid for that moment. */
+  [data-transition] .glass-bar {
+    view-transition-name: header;
+  }
+  [data-transition] .glass-bar::before {
+    background: rgb(240 246 253 / 0.96);
+  }
+
+  .tile {
+    border: 1px solid rgb(255 255 255 / 0.8);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.5);
+    box-shadow: 0 1px 2px rgb(20 50 95 / 0.06);
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+  .tile:hover {
+    background: rgb(255 255 255 / 0.78);
+    box-shadow: 0 6px 16px -10px rgb(20 50 95 / 0.35);
+  }
+  .tile[data-selected="true"] {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  /* Glides to the selected item. */
+  .lens {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: -1;
+    border: 1px solid rgb(29 78 216 / 0.55);
+    border-radius: 1rem;
+    background: linear-gradient(160deg, rgb(219 234 254 / 0.95), rgb(255 255 255 / 0.6));
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 10px 24px -12px rgb(29 78 216 / 0.5);
+    transition:
+      transform 0.5s var(--ease-lens),
+      height 0.4s var(--ease-glide);
+    animation: fade 0.25s both;
+  }
+
+  .field {
+    border: 1px solid rgb(100 125 160 / 0.45);
+    border-radius: 0.875rem;
+    background: rgb(255 255 255 / 0.65);
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(29 78 216 / 0.16);
+  }
+
+  .btn,
+  .btn-quiet {
+    border-radius: 999px;
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    transition:
+      transform 0.25s var(--ease-lens),
+      background-color 0.2s,
+      box-shadow 0.25s;
+  }
+  .btn:active:not(:disabled),
+  .btn-quiet:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+  .btn:disabled,
+  .btn-quiet:disabled {
+    cursor: not-allowed;
+  }
+  .btn {
+    padding: 0.5rem 1.125rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(180deg, #2f62e8, #1a49cc);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.45),
+      inset 0 -1px 0 rgb(0 20 90 / 0.25),
+      0 8px 18px -8px rgb(29 78 216 / 0.65);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(0 20 90 / 0.25),
+      0 12px 22px -8px rgb(29 78 216 / 0.75);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .btn:disabled {
+    color: #475569;
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: inset 0 0 0 1px rgb(100 125 160 / 0.3);
+  }
+  .btn-quiet {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    color: #334155;
+    background: rgb(255 255 255 / 0.65);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 1px rgb(100 125 160 / 0.28);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: #fff;
+  }
+
+  /* The quote fills in from its first word to its last. */
+  .quote {
+    border-radius: 0.375rem;
+    padding: 0.125rem 0.1875rem;
+    margin-inline: -0.1875rem;
+    color: inherit;
+    background: linear-gradient(rgb(168 203 255 / 0.85), rgb(168 203 255 / 0.85)) no-repeat 0 0 / 100% 100%;
+    box-decoration-break: clone;
+    animation: sweep 0.6s 0.1s var(--ease-glide) both;
+  }
+
+  .rail {
+    transform-origin: top;
+    transition: transform 0.9s var(--ease-glide);
+  }
+  .stage-dot {
+    transition:
+      background-color 0.4s,
+      transform 0.5s var(--ease-lens);
+  }
+  .stage-dot[data-state="Running"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: ripple 1.8s ease-out infinite;
+  }
+
+  .rise {
+    animation: rise 0.6s calc(var(--i, 0) * 70ms) var(--ease-glide) both;
+  }
+  .stagger > :nth-child(2) { --i: 1; }
+  .stagger > :nth-child(3) { --i: 2; }
+  .stagger > :nth-child(4) { --i: 3; }
+  .stagger > :nth-child(5) { --i: 4; }
+  .stagger > :nth-child(n + 6) { --i: 5; }
+
+  .waiting {
+    animation: breathe 1.4s ease-in-out infinite alternate;
+  }
+}
+
+/* Removing an item or approving: what stays glides, what goes fades. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-group(header) {
+  z-index: 1;
+}
+
+@keyframes drift {
+  to { transform: translate(9vmax, 6vmax) scale(1.12); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+@keyframes sweep {
+  from { background-size: 0 100%; }
+}
+@keyframes ripple {
+  from { opacity: 0.55; }
+  to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes breathe {
+  from { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root {
+    --glass-fill: #fff;
+  }
+  .glass-bar::before {
+    background: #fff;
+  }
+  .backdrop {
+    display: none;
+  }
 }

@@ -1,7 +1,6 @@
 # Results
 
-**Draft counts, not yet confirmed.** Claude compared the output with the human transcripts. They still
-need checking by hand.
+The counts below were checked by hand against the human transcripts.
 
 Four PriMock57 consultations, never used for tuning, run once each. The doctor and
 patient tracks were mixed into one file. The prompts did not change after the run.

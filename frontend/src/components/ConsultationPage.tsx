@@ -22,14 +22,14 @@ export function ConsultationPage({ id }: { id: number }) {
   const editable = c.status === 'in_review'
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
+    <div className="space-y-5">
+      <div className="rise flex flex-wrap items-center gap-x-3 gap-y-1 px-2">
         <a href="#/" className="text-sm text-accent hover:underline">
           All consultations
         </a>
-        <h1 className="text-lg font-semibold">Consultation {c.id}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Consultation {c.id}</h1>
         <StatusBadge status={c.status} />
-        <span className="text-sm text-slate-500">Patient {c.patient_fhir_id}</span>
+        <span className="text-sm text-slate-600">Patient {c.patient_fhir_id}</span>
       </div>
 
       {c.status === 'processing' && <Progress stage={c.stage} />}
@@ -44,9 +44,11 @@ export function ConsultationPage({ id }: { id: number }) {
 
       {c.status !== 'processing' && c.status !== 'failed' && (
         <>
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-            <Transcript lines={c.lines} selected={selected} />
-            <div className="space-y-4">
+          <div className="stagger grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <Transcript lines={c.lines} selected={selected} />
+            </div>
+            <div className="stagger space-y-5">
               <Items
                 items={c.items}
                 flags={c.flags}
@@ -65,7 +67,7 @@ export function ConsultationPage({ id }: { id: number }) {
           <NoteEditor consultationId={id} note={c.note} editable={editable} onDirtyChange={setNoteDirty} />
 
           {(c.status === 'in_review' || c.status === 'approving') && (
-            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-4">
+            <div className="flex flex-wrap items-center gap-3 glass rise p-5">
               <button
                 type="button"
                 className={buttonClass}
@@ -89,7 +91,7 @@ export function ConsultationPage({ id }: { id: number }) {
             </div>
           )}
 
-          {c.status === 'approved' && <FhirRecords consultationId={id} />}
+          {c.status === 'approved' && <FhirRecords consultationId={id} reveal={approve.isSuccess} />}
         </>
       )}
     </div>

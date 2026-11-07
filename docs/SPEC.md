@@ -90,7 +90,7 @@ Seed: one Practitioner and three synthetic Patients with fixed ids: one with a p
 2. **Consultation:** progress, then review. Transcript on the left; items, flags, rejected items and "What the agent checked" on the right; the note below; Approve at the bottom.
 3. **FHIR records:** shown on the same page after approval, as readable cards with a "View JSON" toggle.
 
-Clicking an item highlights its quote in the transcript. Light, plain clinical look with one blue accent. Red and amber only for problems, always with a word. No gradients, glows or emoji. Handle loading, empty and error states. Every page says "Demo. Mock consultations only. Not a medical device."
+Clicking an item highlights its quote in the transcript. Light liquid-glass look: translucent panels over a soft blue and aqua field, with one blue accent. Motion shows what changed and stops when the system asks for reduced motion. Red and amber only for problems, always with a word. No emoji. Handle loading, empty and error states. Every page says "Demo. Mock consultations only. Not a medical device."
 
 ## Not building
 Login, in-browser recording, audio playback, job queue, drug interactions, medication coding, audit log, hosting. The README lists these as next steps, with login first: without it the app must stay on localhost.

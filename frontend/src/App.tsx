@@ -18,7 +18,7 @@ export default function App() {
       {route.page === 'consultation' ? (
         <ConsultationPage key={route.id} id={route.id} />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="stagger grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <ConsultationList />
           <NewConsultation />
         </div>

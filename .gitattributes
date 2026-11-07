@@ -2,4 +2,4 @@
 *.png binary
 *.ico binary
 # Keep binaries out of deploy/push-space.sh, which uses git archive.
-docs/screenshot.png export-ignore
+docs/images export-ignore

@@ -21,7 +21,7 @@ export function Login() {
               autoFocus
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md border border-slate-300 px-3 py-2"
+              className="field w-full px-3 py-2"
             />
           </label>
           {login.isError && <ErrorBox title="Not logged in" message={login.error.message} />}

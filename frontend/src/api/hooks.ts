@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { withTransition } from '../lib/motion'
 import { api, call, type Detail, type SentenceIn } from './client'
 
 export const usePatients = () =>
@@ -46,7 +47,7 @@ function useDetailMutation<V>(id: number, fn: (vars: V) => Promise<Detail>) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: fn,
-    onSuccess: (detail) => client.setQueryData(['consultation', id], detail),
+    onSuccess: (detail) => withTransition(() => client.setQueryData(['consultation', id], detail)),
     onError: () => client.invalidateQueries({ queryKey: ['consultation', id] }),
   })
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type { Item, Line } from '../api/client'
+import { scrollBehavior } from '../lib/motion'
 import { findQuote, mergeRanges } from '../lib/quote'
 import { Empty, Panel } from './ui'
 
@@ -9,7 +10,7 @@ function LineText({ text, ranges }: { text: string; ranges: [number, number][] }
   for (const [start, end] of mergeRanges(ranges)) {
     if (start > at) parts.push(<span key={`t${at}`}>{text.slice(at, start)}</span>)
     parts.push(
-      <mark key={`m${start}`} className="rounded bg-accent-soft px-0.5 text-slate-900 ring-1 ring-accent/40">
+      <mark key={`m${start}`} className="quote">
         {text.slice(start, end)}
       </mark>,
     )
@@ -30,7 +31,7 @@ export function Transcript({ lines, selected }: { lines: Line[]; selected: Item 
   const firstLine = Math.min(...marks.keys())
 
   useEffect(() => {
-    firstMarked.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    firstMarked.current?.scrollIntoView({ block: 'center', behavior: scrollBehavior() })
   }, [selected])
 
   return (
@@ -43,11 +44,11 @@ export function Transcript({ lines, selected }: { lines: Line[]; selected: Item 
             <li
               key={line.line_no}
               ref={line.line_no === firstLine ? firstMarked : undefined}
-              className={`grid grid-cols-[2.5rem_4.5rem_1fr] gap-2 rounded px-1 py-0.5 ${
-                marks.has(line.line_no) ? 'bg-slate-50' : ''
+              className={`grid grid-cols-[2.5rem_4.5rem_1fr] gap-2 rounded-lg px-1.5 py-0.5 transition-colors duration-300 ${
+                marks.has(line.line_no) ? 'bg-white/70' : ''
               }`}
             >
-              <span className="text-xs tabular-nums text-slate-400">L{line.line_no}</span>
+              <span className="text-xs tabular-nums text-slate-600">L{line.line_no}</span>
               <span className={`text-xs font-medium ${line.speaker === 'doctor' ? 'text-accent' : 'text-slate-600'}`}>
                 {line.speaker === 'doctor' ? 'Doctor' : 'Patient'}
               </span>
